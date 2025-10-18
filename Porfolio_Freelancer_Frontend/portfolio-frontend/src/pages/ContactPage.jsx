@@ -1,0 +1,40 @@
+import React, { useState } from 'react';
+import publicApi from '../api/publicApi';
+
+const ContactPage = () => {
+    const [formData, setFormData] = useState({ nameClient: '', emailClient: '', message: '' });
+    const [status, setStatus] = useState('');
+
+    const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setStatus('Envoi en cours...');
+        try {
+            // POST /api/contact
+            await publicApi.post('/contact', formData); 
+            setStatus('Message envoyé avec succès ! Je vous répondrai bientôt.');
+            setFormData({ nameClient: '', emailClient: '', message: '' });
+        } catch (error) {
+            setStatus('Erreur lors de l\'envoi. Veuillez réessayer.');
+            console.error('Erreur contact:', error);
+        }
+    };
+
+    return (
+        <div className="container">
+            <h1>Contactez-moi</h1>
+            <form onSubmit={handleSubmit}>
+                <input type="text" name="nameClient" placeholder="Votre Nom" value={formData.nameClient} onChange={handleChange} required />
+                <input type="email" name="emailClient" placeholder="Votre Email" value={formData.emailClient} onChange={handleChange} required />
+                <textarea name="message" placeholder="Votre Message" rows="5" value={formData.message} onChange={handleChange} required />
+                <button type="submit">Envoyer le message</button>
+            </form>
+            <p style={{ marginTop: '20px', color: status.includes('succès') ? 'green' : 'red' }}>{status}</p>
+        </div>
+    );
+};
+
+export default ContactPage;
