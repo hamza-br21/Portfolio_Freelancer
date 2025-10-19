@@ -39,9 +39,20 @@ const AuthProvider = ({ children }) => {
 
     // Fonction de déconnexion
     const logout = () => {
+        // 1. Supprimer le token du stockage local
         localStorage.removeItem('authToken');
         setIsAuthenticated(false);
-        navigate('/');
+
+         // 2. Mettre à jour l'état du contexte
+        setToken(null);
+
+        //navigate('/');        
+        // 3. Rediriger l'utilisateur vers la page de connexion
+        navigate('/admin/login');
+        
+        // OPTIONNEL: Ajouter ici un appel API pour invalider le token côté serveur 
+        // si vous implémentez une liste noire (blacklist), mais ce n'est pas obligatoire pour l'instant.
+   
     };
 
     return (

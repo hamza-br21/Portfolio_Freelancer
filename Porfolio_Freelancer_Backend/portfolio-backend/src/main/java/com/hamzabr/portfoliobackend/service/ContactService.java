@@ -4,6 +4,8 @@ import com.hamzabr.portfoliobackend.entity.ContactMessage;
 import com.hamzabr.portfoliobackend.repository.ContactMessageRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 
 import java.util.List;
 
@@ -32,11 +34,30 @@ public class ContactService {
         return messageRepository.findAll();
     }
 
+   /*
     // Optionnel : Marquer un message comme lu (Admin)
     public ContactMessage markAsRead(Long id) {
         ContactMessage message = messageRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Message non trouvé"));
         message.setRead(true);
         return messageRepository.save(message);
+    }
+    */
+   @Transactional
+    public ContactMessage updateReadStatus(Long id, boolean isRead) {
+        return messageRepository.findById(id)
+                .map(message -> {
+                    message.setRead(isRead); // <-- Appliquer le statut reçu
+                    return messageRepository.save(message); // <-- Enregistrer le changement
+                })
+                .orElseThrow(() -> new RuntimeException("Message not found with id: " + id));
+    }
+
+    public void deleteMessage(Long id) {
+        // Vérifier si le message existe avant de le supprimer pour une bonne gestion d'erreur
+        if (!messageRepository.existsById(id)) {
+            throw new RuntimeException("Message non trouvé pour suppression :: " + id);
+        }
+        messageRepository.deleteById(id);
     }
 }

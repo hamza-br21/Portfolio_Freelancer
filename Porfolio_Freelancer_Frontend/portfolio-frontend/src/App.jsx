@@ -16,6 +16,7 @@ import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 // Importez vos autres composants (Header, Footer, MessageList, ProjectForm, etc.)
 import ProjectForm from './pages/ProjectForm'; 
+import MessageList from './pages/MessageList';
 
 // La correction se trouve ici.
 function App() {
@@ -35,31 +36,36 @@ function App() {
                     {/* Routes sécurisées (qui utilisent aussi l'AuthContext) */}
                     <Route element={<ProtectedRoute />}>
                         <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                        <Route path="/admin/messages" element={<div style={{ padding: '20px' }}>Liste des messages ici...</div>} />
+                        
+                   {/* Remplacer le div de test par le composant MessageList 
+                   <Route path="/admin/messages" element={<div style={{ padding: '20px' }}>Liste des messages ici...</div>} />*/}
+                  
+                  <Route path="/admin/messages" element={<MessageList />} />                   
+                   
                    {/* ... autres routes admin ... */}
                     
-                     {/* ROUTE D'AJOUT ET MODIFICATION */}
+                {/* ROUTE D'AJOUT ET MODIFICATION */}
                         <Route path="/admin/projets/new" element={<ProjectForm />} />
-                        {/* Pour la modification, on passe l'ID du projet */}
-                        <Route path="/admin/projets/edit/:id" element={<ProjectForm />} /> 
+
                         {/* je vais faire un simple div pour tester normalemt on peut remplacer par le vrai composant <ProjectForm /> plus tard
-                       
-                        <Route path="/admin/projets/new" element={<ProjectForm />} />
+                           <Route path="/admin/projets/new" element={<ProjectForm />} />
                         */}
-
-                        {/*<Route path="/admin/projets/new" element={<div style={{ padding: '20px' }}>Formulaire de création de projet ici...</div>} />*/}
-
+                         {/*<Route path="/admin/projets/new" element={<div style={{ padding: '20px' }}>Formulaire de création de projet ici...</div>} />*/}
                        
+
+    
                         
-                        {/* Nous ajouterons la route de modification plus tard */}
-                        
+                {/* Pour la modification, on passe l'ID du projet */}
+                        <Route path="/admin/projets/edit/:id" element={<ProjectForm />} /> 
+
                         {/* simple div pour tester normalemt on peut remplacer par le vrai composant plus tard
-                       
                         {/*<Route path="/admin/projets/edit/:id" element={<ProjectForm />} />
                         */}
-                       
                         {/*<Route path="/admin/projets/edit/:id" element={<div style={{ padding: '20px' }}>Formulaire d'édition de projet ici...</div>} />*/}
                     
+                   
+                   
+                   
                     </Route>
                     
                     <Route path="*" element={<h1>404 - Page non trouvée</h1>} />
