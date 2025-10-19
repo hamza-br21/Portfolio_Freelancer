@@ -31,6 +31,7 @@ public class ContactService {
 
     // B - MÉTHODE SÉCURISÉE (GET /api/messages)
     public List<ContactMessage> getAllMessages() {
+        // Cela garantit que la lecture est effectuée dans un contexte propre.
         return messageRepository.findAll();
     }
 
@@ -43,12 +44,18 @@ public class ContactService {
         return messageRepository.save(message);
     }
     */
-   @Transactional
     public ContactMessage updateReadStatus(Long id, boolean isRead) {
         return messageRepository.findById(id)
                 .map(message -> {
                     message.setRead(isRead); // <-- Appliquer le statut reçu
+
+                    // AJOUTER UNE LIGNE POUR FORCER LE FLUSH
+                    //ContactMessage updatedMessage = messageRepository.save(message);
+                   // messageRepository.flush(); // FORCE l'écriture immédiate
+
+                    //return updatedMessage;
                     return messageRepository.save(message); // <-- Enregistrer le changement
+
                 })
                 .orElseThrow(() -> new RuntimeException("Message not found with id: " + id));
     }

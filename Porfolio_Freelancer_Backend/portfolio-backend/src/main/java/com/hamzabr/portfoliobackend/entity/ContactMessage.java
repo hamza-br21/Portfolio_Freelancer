@@ -1,5 +1,6 @@
 package com.hamzabr.portfoliobackend.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.hamzabr.portfoliobackend.Auditable;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -33,6 +34,8 @@ public class ContactMessage extends Auditable { // N'hérite pas d'Auditable si 
     // createdAt et updatedAt sont hérités de Auditable et remplis automatiquement.
    // @CreatedDate
     //private LocalDateTime createdAt;
+    @Column(columnDefinition = "BOOLEAN DEFAULT FALSE")
+    @JsonProperty("isRead") // <-- FORCE le champ JSON à être "isRead"
+    private boolean isRead = false;
 
-    private boolean isRead = false; // Par défaut, un nouveau message n'est pas lu
 }
